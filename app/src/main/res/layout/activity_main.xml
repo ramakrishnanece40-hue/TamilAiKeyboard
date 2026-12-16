@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F1117"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CleverType Free AI Keyboard"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#F8FAFC"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="100% Free &amp; Unlimited • Tanglish → English / தமிழ் • Zero Ads"
+            android:textSize="13sp"
+            android:textColor="#94A3B8"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"/>
+
+        <Button
+            android:id="@+id/btnEnableKeyboard"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="1. Enable CleverType Free AI in Settings"
+            android:backgroundTint="#5B21B6"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:layout_marginBottom="10dp"/>
+
+        <Button
+            android:id="@+id/btnSelectKeyboard"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="2. Switch Active Keyboard"
+            android:backgroundTint="#0F766E"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test Typing, Numbers (0-9) &amp; Translate Here:"
+            android:textStyle="bold"
+            android:textColor="#CBD5E1"
+            android:textSize="13sp"
+            android:layout_marginBottom="6dp"/>
+
+        <EditText
+            android:id="@+id/etTestBox"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:hint="Type Tanglish e.g. 'naalaiku office varala' and tap ✨ Translate EN..."
+            android:textColor="#F8FAFC"
+            android:textColorHint="#64748B"
+            android:background="#1E293B"
+            android:padding="12dp"
+            android:gravity="top|start"
+            android:layout_marginBottom="18dp"/>
+
+        <CheckBox
+            android:id="@+id/cbVibration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fast Haptic Vibration on Keypress"
+            android:textColor="#E2E8F0"
+            android:checked="true"
+            android:layout_marginBottom="14dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Optional Free AI API Key (Zero-Key Free AI Works Automatically!):"
+            android:textStyle="bold"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Works WITHOUT any key using Free Public AI. Or paste a free Groq (gsk_...) / Gemini (AIza...) key for ultra-fast replies."
+            android:textSize="12sp"
+            android:textColor="#94A3B8"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:hint="Optional: gsk_... or AIza..."
+            android:textColor="#F8FAFC"
+            android:textColorHint="#64748B"
+            android:background="#1E293B"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:inputType="textPassword"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnSaveKey"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="Save Settings"
+            android:backgroundTint="#2563EB"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -16,11 +17,13 @@ class MainActivity : AppCompatActivity() {
 
         val btnEnable = findViewById<Button>(R.id.btnEnableKeyboard)
         val btnSelect = findViewById<Button>(R.id.btnSelectKeyboard)
+        val cbVibration = findViewById<CheckBox>(R.id.cbVibration)
         val etApiKey = findViewById<EditText>(R.id.etApiKey)
         val btnSaveKey = findViewById<Button>(R.id.btnSaveKey)
 
         val prefs = getSharedPreferences("TamilKeyPrefs", MODE_PRIVATE)
         etApiKey.setText(prefs.getString("groq_api_key", ""))
+        cbVibration.isChecked = prefs.getBoolean("haptic_on", true)
 
         btnEnable.setOnClickListener {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
@@ -31,10 +34,17 @@ class MainActivity : AppCompatActivity() {
             imm.showInputMethodPicker()
         }
 
+        cbVibration.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit().putBoolean("haptic_on", isChecked).apply()
+        }
+
         btnSaveKey.setOnClickListener {
             val key = etApiKey.text.toString().trim()
-            prefs.edit().putString("groq_api_key", key).apply()
-            Toast.makeText(this, "API Key Saved Successfully! 🚀", Toast.LENGTH_SHORT).show()
+            prefs.edit()
+                .putString("groq_api_key", key)
+                .putBoolean("haptic_on", cbVibration.isChecked)
+                .apply()
+            Toast.makeText(this, "Settings Saved! Free AI Ready.", Toast.LENGTH_SHORT).show()
         }
     }
 }

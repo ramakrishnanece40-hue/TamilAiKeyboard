@@ -3,145 +3,334 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#ECEFF1"
-    android:padding="6dp">
+    android:background="#12141B"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="5dp"
+    android:paddingBottom="6dp">
 
-    <!-- Top AI & Quick Action Bar -->
-    <LinearLayout
+    <!-- CleverType AI Toolbar (Horizontal Scrollable, 100% Free) -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="42dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingBottom="4dp">
-
-        <Button
-            android:id="@+id/btnAiPolish"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:backgroundTint="#6200EE"
-            android:text="✨ AI Polish (Tanglish -> English)"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textAllCaps="false"/>
-
-        <Button
-            android:id="@+id/btnTamilToggle"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
-            android:backgroundTint="#03DAC5"
-            android:text="தமிழ்/Eng"
-            android:textColor="#000000"
-            android:textSize="12sp"/>
-    </LinearLayout>
-
-    <!-- Row 1: Q W E R T Y U I O P -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:weightSum="10">
-        <Button android:id="@+id/btn_q" style="@style/KeyButtonStyle" android:text="q" />
-        <Button android:id="@+id/btn_w" style="@style/KeyButtonStyle" android:text="w" />
-        <Button android:id="@+id/btn_e" style="@style/KeyButtonStyle" android:text="e" />
-        <Button android:id="@+id/btn_r" style="@style/KeyButtonStyle" android:text="r" />
-        <Button android:id="@+id/btn_t" style="@style/KeyButtonStyle" android:text="t" />
-        <Button android:id="@+id/btn_y" style="@style/KeyButtonStyle" android:text="y" />
-        <Button android:id="@+id/btn_u" style="@style/KeyButtonStyle" android:text="u" />
-        <Button android:id="@+id/btn_i" style="@style/KeyButtonStyle" android:text="i" />
-        <Button android:id="@+id/btn_o" style="@style/KeyButtonStyle" android:text="o" />
-        <Button android:id="@+id/btn_p" style="@style/KeyButtonStyle" android:text="p" />
-    </LinearLayout>
-
-    <!-- Row 2: A S D F G H J K L -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:weightSum="9"
-        android:layout_marginTop="4dp">
-        <Button android:id="@+id/btn_a" style="@style/KeyButtonStyle" android:text="a" />
-        <Button android:id="@+id/btn_s" style="@style/KeyButtonStyle" android:text="s" />
-        <Button android:id="@+id/btn_d" style="@style/KeyButtonStyle" android:text="d" />
-        <Button android:id="@+id/btn_f" style="@style/KeyButtonStyle" android:text="f" />
-        <Button android:id="@+id/btn_g" style="@style/KeyButtonStyle" android:text="g" />
-        <Button android:id="@+id/btn_h" style="@style/KeyButtonStyle" android:text="h" />
-        <Button android:id="@+id/btn_j" style="@style/KeyButtonStyle" android:text="j" />
-        <Button android:id="@+id/btn_k" style="@style/KeyButtonStyle" android:text="k" />
-        <Button android:id="@+id/btn_l" style="@style/KeyButtonStyle" android:text="l" />
-    </LinearLayout>
-
-    <!-- Row 3: Shift, Z X C V B N M, Delete -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:layout_marginTop="4dp">
-
-        <Button
-            android:id="@+id/btnShift"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.5"
-            android:text="⬆"
-            android:backgroundTint="#CFD8DC"/>
+        android:layout_height="36dp"
+        android:scrollbars="none"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="7"
             android:orientation="horizontal"
-            android:weightSum="7">
-            <Button android:id="@+id/btn_z" style="@style/KeyButtonStyle" android:text="z" />
-            <Button android:id="@+id/btn_x" style="@style/KeyButtonStyle" android:text="x" />
-            <Button android:id="@+id/btn_c" style="@style/KeyButtonStyle" android:text="c" />
-            <Button android:id="@+id/btn_v" style="@style/KeyButtonStyle" android:text="v" />
-            <Button android:id="@+id/btn_b" style="@style/KeyButtonStyle" android:text="b" />
-            <Button android:id="@+id/btn_n" style="@style/KeyButtonStyle" android:text="n" />
-            <Button android:id="@+id/btn_m" style="@style/KeyButtonStyle" android:text="m" />
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnAiTranslateEn"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#5B21B6"
+                android:text="✨ Translate EN" />
+
+            <Button
+                android:id="@+id/btnAiGrammar"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#1D4ED8"
+                android:text="✓ Grammar" />
+
+            <Button
+                android:id="@+id/btnAiAsk"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#0F766E"
+                android:text="🤖 Ask AI" />
+
+            <Button
+                android:id="@+id/btnAiTone"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#374151"
+                android:text="🎭 Formal" />
+
+            <Button
+                android:id="@+id/btnAiTranslateTa"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#4338CA"
+                android:text="🌐 To தமிழ்" />
+
+            <Button
+                android:id="@+id/btnTamilToggle"
+                style="@style/AiChipStyle"
+                android:backgroundTint="#047857"
+                android:text="EN ⇄ தமிழ்" />
+
+            <Button
+                android:id="@+id/btnEmojiToggle"
+                style="@style/AiChipStyle"
+                android:text="😊" />
+
+            <Button
+                android:id="@+id/btnClipboardToggle"
+                style="@style/AiChipStyle"
+                android:text="📋 Clip" />
         </LinearLayout>
+    </HorizontalScrollView>
 
-        <Button
-            android:id="@+id/btnDelete"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.5"
-            android:text="⌫"
-            android:backgroundTint="#CFD8DC"/>
-    </LinearLayout>
-
-    <!-- Row 4: Symbols, Space, Enter -->
+    <!-- Live Suggestion & Undo Strip -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="30dp"
         android:orientation="horizontal"
-        android:layout_marginTop="4dp"
-        android:weightSum="10">
+        android:gravity="center_vertical"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="3dp">
 
         <Button
-            android:id="@+id/btnSymbol"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:text="123"
-            android:backgroundTint="#CFD8DC"/>
+            android:id="@+id/btnUndoAi"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:visibility="gone"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:backgroundTint="#B45309"
+            android:text="↩ Undo"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textAllCaps="false"
+            android:layout_marginEnd="4dp"/>
 
         <Button
-            android:id="@+id/btnSpace"
+            android:id="@+id/btnSug1"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="6"
-            android:text="space"
-            android:backgroundTint="#FFFFFF"/>
+            android:layout_height="26dp"
+            android:layout_weight="1"
+            android:background="#00000000"
+            android:text="AI Ready (Free)"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:singleLine="true"
+            android:ellipsize="end"/>
+
+        <View android:layout_width="1dp" android:layout_height="14dp" android:background="#2A2E3D"/>
 
         <Button
-            android:id="@+id/btnEnter"
+            android:id="@+id/btnSug2"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:text="↵"
-            android:backgroundTint="#CFD8DC"/>
+            android:layout_height="26dp"
+            android:layout_weight="1"
+            android:background="#00000000"
+            android:text=""
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:singleLine="true"
+            android:ellipsize="end"/>
+
+        <View android:layout_width="1dp" android:layout_height="14dp" android:background="#2A2E3D"/>
+
+        <Button
+            android:id="@+id/btnSug3"
+            android:layout_width="0dp"
+            android:layout_height="26dp"
+            android:layout_weight="1"
+            android:background="#00000000"
+            android:text=""
+            android:textColor="#38BDF8"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:singleLine="true"
+            android:ellipsize="end"/>
+    </LinearLayout>
+
+    <!-- Emoji Picker Drawer (Hidden until 😊 tapped) -->
+    <LinearLayout
+        android:id="@+id/emojiPanel"
+        android:layout_width="match_parent"
+        android:layout_height="218dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="4dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:id="@+id/emojiRowsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnEmojiBack"
+            style="@style/ActionKeyStyle"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:text="Back to Keyboard (ABC)"/>
+    </LinearLayout>
+
+    <!-- Clipboard Drawer (Hidden until 📋 Clip tapped) -->
+    <LinearLayout
+        android:id="@+id/clipboardPanel"
+        android:layout_width="match_parent"
+        android:layout_height="218dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="4dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recent Clipboard Snippets (Tap to Paste):"
+            android:textColor="#94A3B8"
+            android:textSize="11sp"
+            android:paddingBottom="4dp"/>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:id="@+id/clipboardItemsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnClipBack"
+            style="@style/ActionKeyStyle"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:text="Back to Keyboard (ABC)"/>
+    </LinearLayout>
+
+    <!-- Main Fast Keyboard Area -->
+    <LinearLayout
+        android:id="@+id/keysPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Dedicated Always-On Number Row (1 2 3 4 5 6 7 8 9 0) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:weightSum="10">
+            <Button android:id="@+id/num_1" style="@style/NumberKeyStyle" android:text="1"/>
+            <Button android:id="@+id/num_2" style="@style/NumberKeyStyle" android:text="2"/>
+            <Button android:id="@+id/num_3" style="@style/NumberKeyStyle" android:text="3"/>
+            <Button android:id="@+id/num_4" style="@style/NumberKeyStyle" android:text="4"/>
+            <Button android:id="@+id/num_5" style="@style/NumberKeyStyle" android:text="5"/>
+            <Button android:id="@+id/num_6" style="@style/NumberKeyStyle" android:text="6"/>
+            <Button android:id="@+id/num_7" style="@style/NumberKeyStyle" android:text="7"/>
+            <Button android:id="@+id/num_8" style="@style/NumberKeyStyle" android:text="8"/>
+            <Button android:id="@+id/num_9" style="@style/NumberKeyStyle" android:text="9"/>
+            <Button android:id="@+id/num_0" style="@style/NumberKeyStyle" android:text="0"/>
+        </LinearLayout>
+
+        <!-- Row 1 (10 keys: QWERTY / Symbols) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:orientation="horizontal"
+            android:weightSum="10"
+            android:layout_marginTop="2dp">
+            <Button android:id="@+id/r1_0" style="@style/KeyButtonStyle" android:text="q"/>
+            <Button android:id="@+id/r1_1" style="@style/KeyButtonStyle" android:text="w"/>
+            <Button android:id="@+id/r1_2" style="@style/KeyButtonStyle" android:text="e"/>
+            <Button android:id="@+id/r1_3" style="@style/KeyButtonStyle" android:text="r"/>
+            <Button android:id="@+id/r1_4" style="@style/KeyButtonStyle" android:text="t"/>
+            <Button android:id="@+id/r1_5" style="@style/KeyButtonStyle" android:text="y"/>
+            <Button android:id="@+id/r1_6" style="@style/KeyButtonStyle" android:text="u"/>
+            <Button android:id="@+id/r1_7" style="@style/KeyButtonStyle" android:text="i"/>
+            <Button android:id="@+id/r1_8" style="@style/KeyButtonStyle" android:text="o"/>
+            <Button android:id="@+id/r1_9" style="@style/KeyButtonStyle" android:text="p"/>
+        </LinearLayout>
+
+        <!-- Row 2 (9 keys: ASDFGHJKL / Symbols) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:orientation="horizontal"
+            android:weightSum="9"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:layout_marginTop="2dp">
+            <Button android:id="@+id/r2_0" style="@style/KeyButtonStyle" android:text="a"/>
+            <Button android:id="@+id/r2_1" style="@style/KeyButtonStyle" android:text="s"/>
+            <Button android:id="@+id/r2_2" style="@style/KeyButtonStyle" android:text="d"/>
+            <Button android:id="@+id/r2_3" style="@style/KeyButtonStyle" android:text="f"/>
+            <Button android:id="@+id/r2_4" style="@style/KeyButtonStyle" android:text="g"/>
+            <Button android:id="@+id/r2_5" style="@style/KeyButtonStyle" android:text="h"/>
+            <Button android:id="@+id/r2_6" style="@style/KeyButtonStyle" android:text="j"/>
+            <Button android:id="@+id/r2_7" style="@style/KeyButtonStyle" android:text="k"/>
+            <Button android:id="@+id/r2_8" style="@style/KeyButtonStyle" android:text="l"/>
+        </LinearLayout>
+
+        <!-- Row 3 (Shift + 7 keys + Backspace) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:orientation="horizontal"
+            android:weightSum="10"
+            android:layout_marginTop="2dp">
+            <Button
+                android:id="@+id/btnShift"
+                style="@style/ActionKeyStyle"
+                android:layout_weight="1.5"
+                android:text="⇧"/>
+            <Button android:id="@+id/r3_0" style="@style/KeyButtonStyle" android:text="z"/>
+            <Button android:id="@+id/r3_1" style="@style/KeyButtonStyle" android:text="x"/>
+            <Button android:id="@+id/r3_2" style="@style/KeyButtonStyle" android:text="c"/>
+            <Button android:id="@+id/r3_3" style="@style/KeyButtonStyle" android:text="v"/>
+            <Button android:id="@+id/r3_4" style="@style/KeyButtonStyle" android:text="b"/>
+            <Button android:id="@+id/r3_5" style="@style/KeyButtonStyle" android:text="n"/>
+            <Button android:id="@+id/r3_6" style="@style/KeyButtonStyle" android:text="m"/>
+            <Button
+                android:id="@+id/btnDelete"
+                style="@style/ActionKeyStyle"
+                android:layout_weight="1.5"
+                android:text="⌫"/>
+        </LinearLayout>
+
+        <!-- Row 4 (?123, Comma, Spacebar, Period, Enter) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:orientation="horizontal"
+            android:weightSum="10"
+            android:layout_marginTop="2dp">
+            <Button
+                android:id="@+id/btnSymbol"
+                style="@style/ActionKeyStyle"
+                android:layout_weight="1.6"
+                android:text="123"/>
+            <Button
+                android:id="@+id/btnComma"
+                style="@style/KeyButtonStyle"
+                android:layout_weight="1"
+                android:text=","/>
+            <Button
+                android:id="@+id/btnSpace"
+                style="@style/KeyButtonStyle"
+                android:layout_weight="4.8"
+                android:text="English"/>
+            <Button
+                android:id="@+id/btnDot"
+                style="@style/KeyButtonStyle"
+                android:layout_weight="1"
+                android:text="."/>
+            <Button
+                android:id="@+id/btnEnter"
+                style="@style/ActionKeyStyle"
+                android:layout_weight="1.6"
+                android:backgroundTint="#2563EB"
+                android:text="↵"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

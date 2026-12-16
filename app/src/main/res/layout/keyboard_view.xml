@@ -3,220 +3,126 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#12141B"
-    android:paddingStart="4dp"
-    android:paddingEnd="4dp"
-    android:paddingTop="5dp"
+    android:background="#000000"
+    android:paddingStart="3dp"
+    android:paddingEnd="3dp"
+    android:paddingTop="4dp"
     android:paddingBottom="6dp">
 
-    <!-- CleverType AI Toolbar (Horizontal Scrollable, 100% Free) -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="36dp"
-        android:scrollbars="none"
-        android:paddingStart="2dp"
-        android:paddingEnd="2dp">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <Button
-                android:id="@+id/btnAiTranslateEn"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#5B21B6"
-                android:text="✨ Translate EN" />
-
-            <Button
-                android:id="@+id/btnAiGrammar"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#1D4ED8"
-                android:text="✓ Grammar" />
-
-            <Button
-                android:id="@+id/btnAiAsk"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#0F766E"
-                android:text="🤖 Ask AI" />
-
-            <Button
-                android:id="@+id/btnAiTone"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#374151"
-                android:text="🎭 Formal" />
-
-            <Button
-                android:id="@+id/btnAiTranslateTa"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#4338CA"
-                android:text="🌐 To தமிழ்" />
-
-            <Button
-                android:id="@+id/btnTamilToggle"
-                style="@style/AiChipStyle"
-                android:backgroundTint="#047857"
-                android:text="EN ⇄ தமிழ்" />
-
-            <Button
-                android:id="@+id/btnEmojiToggle"
-                style="@style/AiChipStyle"
-                android:text="😊" />
-
-            <Button
-                android:id="@+id/btnClipboardToggle"
-                style="@style/AiChipStyle"
-                android:text="📋 Clip" />
-        </LinearLayout>
-    </HorizontalScrollView>
-
-    <!-- Live Suggestion & Undo Strip -->
+    <!-- Main CleverType Typing View -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="2dp"
-        android:paddingEnd="2dp"
-        android:layout_marginTop="2dp"
-        android:layout_marginBottom="3dp">
-
-        <Button
-            android:id="@+id/btnUndoAi"
-            android:layout_width="wrap_content"
-            android:layout_height="26dp"
-            android:visibility="gone"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:backgroundTint="#B45309"
-            android:text="↩ Undo"
-            android:textColor="#FFFFFF"
-            android:textSize="11sp"
-            android:textAllCaps="false"
-            android:layout_marginEnd="4dp"/>
-
-        <Button
-            android:id="@+id/btnSug1"
-            android:layout_width="0dp"
-            android:layout_height="26dp"
-            android:layout_weight="1"
-            android:background="#00000000"
-            android:text="AI Ready (Free)"
-            android:textColor="#94A3B8"
-            android:textSize="12sp"
-            android:textAllCaps="false"
-            android:singleLine="true"
-            android:ellipsize="end"/>
-
-        <View android:layout_width="1dp" android:layout_height="14dp" android:background="#2A2E3D"/>
-
-        <Button
-            android:id="@+id/btnSug2"
-            android:layout_width="0dp"
-            android:layout_height="26dp"
-            android:layout_weight="1"
-            android:background="#00000000"
-            android:text=""
-            android:textColor="#E2E8F0"
-            android:textSize="12sp"
-            android:textAllCaps="false"
-            android:singleLine="true"
-            android:ellipsize="end"/>
-
-        <View android:layout_width="1dp" android:layout_height="14dp" android:background="#2A2E3D"/>
-
-        <Button
-            android:id="@+id/btnSug3"
-            android:layout_width="0dp"
-            android:layout_height="26dp"
-            android:layout_weight="1"
-            android:background="#00000000"
-            android:text=""
-            android:textColor="#38BDF8"
-            android:textSize="12sp"
-            android:textAllCaps="false"
-            android:singleLine="true"
-            android:ellipsize="end"/>
-    </LinearLayout>
-
-    <!-- Emoji Picker Drawer (Hidden until 😊 tapped) -->
-    <LinearLayout
-        android:id="@+id/emojiPanel"
-        android:layout_width="match_parent"
-        android:layout_height="218dp"
-        android:orientation="vertical"
-        android:visibility="gone"
-        android:padding="4dp">
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <LinearLayout
-                android:id="@+id/emojiRowsContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"/>
-        </ScrollView>
-
-        <Button
-            android:id="@+id/btnEmojiBack"
-            style="@style/ActionKeyStyle"
-            android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:text="Back to Keyboard (ABC)"/>
-    </LinearLayout>
-
-    <!-- Clipboard Drawer (Hidden until 📋 Clip tapped) -->
-    <LinearLayout
-        android:id="@+id/clipboardPanel"
-        android:layout_width="match_parent"
-        android:layout_height="218dp"
-        android:orientation="vertical"
-        android:visibility="gone"
-        android:padding="4dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Recent Clipboard Snippets (Tap to Paste):"
-            android:textColor="#94A3B8"
-            android:textSize="11sp"
-            android:paddingBottom="4dp"/>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <LinearLayout
-                android:id="@+id/clipboardItemsContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"/>
-        </ScrollView>
-
-        <Button
-            android:id="@+id/btnClipBack"
-            style="@style/ActionKeyStyle"
-            android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:text="Back to Keyboard (ABC)"/>
-    </LinearLayout>
-
-    <!-- Main Fast Keyboard Area -->
-    <LinearLayout
-        android:id="@+id/keysPanel"
+        android:id="@+id/keyboardMainPanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Dedicated Always-On Number Row (1 2 3 4 5 6 7 8 9 0) -->
+        <!-- Top 8-Icon CleverType AI Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp">
+
+            <Button android:id="@+id/btnToolGrid" style="@style/ToolbarIconStyle" android:text="⊞"/>
+            <Button android:id="@+id/btnToolTranslate" style="@style/ToolbarIconStyle" android:text="🌐" android:textColor="#818CF8"/>
+            <Button android:id="@+id/btnToolWrite" style="@style/ToolbarIconStyle" android:text="✨" android:textColor="#38BDF8"/>
+            <Button android:id="@+id/btnToolGrammar" style="@style/ToolbarIconStyle" android:text="A✓" android:textSize="13.5sp" android:textColor="#A78BFA"/>
+            <Button android:id="@+id/btnToolTone" style="@style/ToolbarIconStyle" android:text="🎭"/>
+            <Button android:id="@+id/btnToolClip" style="@style/ToolbarIconStyle" android:text="📋"/>
+            <Button android:id="@+id/btnToolEmoji" style="@style/ToolbarIconStyle" android:text="😊"/>
+            <Button android:id="@+id/btnToolNumRow" style="@style/ToolbarIconStyle" android:text="123" android:textSize="11.5sp" android:textColor="#94A3B8"/>
+        </LinearLayout>
+
+        <!-- Suggestion Strip (matches 00:00 in video) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:layout_marginBottom="3dp">
+
+            <Button
+                android:id="@+id/btnUndoAi"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:visibility="gone"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:background="#B45309"
+                android:text="↩ Undo"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnSug1"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="#00000000"
+                android:text=""
+                android:textColor="#A1A1AA"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:singleLine="true"
+                android:ellipsize="end"/>
+
+            <View android:layout_width="1dp" android:layout_height="14dp" android:background="#27272A"/>
+
+            <Button
+                android:id="@+id/btnSug2"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="#00000000"
+                android:text=""
+                android:textColor="#F4F4F5"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:singleLine="true"
+                android:ellipsize="end"/>
+
+            <View android:layout_width="1dp" android:layout_height="14dp" android:background="#27272A"/>
+
+            <Button
+                android:id="@+id/btnSug3"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="#00000000"
+                android:text=""
+                android:textColor="#38BDF8"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:singleLine="true"
+                android:ellipsize="end"/>
+
+            <Button
+                android:id="@+id/btnQuickTranslateCheck"
+                android:layout_width="28dp"
+                android:layout_height="24dp"
+                android:padding="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:background="#16A34A"
+                android:text="✓"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- Dedicated Number Row (1 2 3 4 5 6 7 8 9 0) -->
+        <LinearLayout
+            android:id="@+id/numRowPanel"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
             android:orientation="horizontal"
             android:weightSum="10">
             <Button android:id="@+id/num_1" style="@style/NumberKeyStyle" android:text="1"/>
@@ -231,10 +137,10 @@
             <Button android:id="@+id/num_0" style="@style/NumberKeyStyle" android:text="0"/>
         </LinearLayout>
 
-        <!-- Row 1 (10 keys: QWERTY / Symbols) -->
+        <!-- Row 1 (10 keys) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="45dp"
+            android:layout_height="46dp"
             android:orientation="horizontal"
             android:weightSum="10"
             android:layout_marginTop="2dp">
@@ -250,10 +156,10 @@
             <Button android:id="@+id/r1_9" style="@style/KeyButtonStyle" android:text="p"/>
         </LinearLayout>
 
-        <!-- Row 2 (9 keys: ASDFGHJKL / Symbols) -->
+        <!-- Row 2 (9 keys) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="45dp"
+            android:layout_height="46dp"
             android:orientation="horizontal"
             android:weightSum="9"
             android:paddingStart="12dp"
@@ -270,18 +176,14 @@
             <Button android:id="@+id/r2_8" style="@style/KeyButtonStyle" android:text="l"/>
         </LinearLayout>
 
-        <!-- Row 3 (Shift + 7 keys + Backspace) -->
+        <!-- Row 3 (Shift + 7 keys + Delete) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="45dp"
+            android:layout_height="46dp"
             android:orientation="horizontal"
             android:weightSum="10"
             android:layout_marginTop="2dp">
-            <Button
-                android:id="@+id/btnShift"
-                style="@style/ActionKeyStyle"
-                android:layout_weight="1.5"
-                android:text="⇧"/>
+            <Button android:id="@+id/btnShift" style="@style/ActionKeyStyle" android:layout_weight="1.5" android:text="⇧"/>
             <Button android:id="@+id/r3_0" style="@style/KeyButtonStyle" android:text="z"/>
             <Button android:id="@+id/r3_1" style="@style/KeyButtonStyle" android:text="x"/>
             <Button android:id="@+id/r3_2" style="@style/KeyButtonStyle" android:text="c"/>
@@ -289,48 +191,278 @@
             <Button android:id="@+id/r3_4" style="@style/KeyButtonStyle" android:text="b"/>
             <Button android:id="@+id/r3_5" style="@style/KeyButtonStyle" android:text="n"/>
             <Button android:id="@+id/r3_6" style="@style/KeyButtonStyle" android:text="m"/>
-            <Button
-                android:id="@+id/btnDelete"
-                style="@style/ActionKeyStyle"
-                android:layout_weight="1.5"
-                android:text="⌫"/>
+            <Button android:id="@+id/btnDelete" style="@style/ActionKeyStyle" android:layout_weight="1.5" android:text="⌫"/>
         </LinearLayout>
 
-        <!-- Row 4 (?123, Comma, Spacebar, Period, Enter) -->
+        <!-- Row 4 (?123, Language Toggle, Spacebar, Period, Indigo Enter) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="45dp"
+            android:layout_height="46dp"
             android:orientation="horizontal"
             android:weightSum="10"
             android:layout_marginTop="2dp">
-            <Button
-                android:id="@+id/btnSymbol"
-                style="@style/ActionKeyStyle"
-                android:layout_weight="1.6"
-                android:text="123"/>
-            <Button
-                android:id="@+id/btnComma"
-                style="@style/KeyButtonStyle"
-                android:layout_weight="1"
-                android:text=","/>
-            <Button
-                android:id="@+id/btnSpace"
-                style="@style/KeyButtonStyle"
-                android:layout_weight="4.8"
-                android:text="English"/>
-            <Button
-                android:id="@+id/btnDot"
-                style="@style/KeyButtonStyle"
-                android:layout_weight="1"
-                android:text="."/>
+            <Button android:id="@+id/btnSymbol" style="@style/ActionKeyStyle" android:layout_weight="1.5" android:text="123"/>
+            <Button android:id="@+id/btnLangSwitch" style="@style/ActionKeyStyle" android:layout_weight="1.1" android:text="🌐"/>
+            <Button android:id="@+id/btnSpace" style="@style/KeyButtonStyle" android:layout_weight="4.9" android:textSize="13sp" android:text="English (United States)"/>
+            <Button android:id="@+id/btnDot" style="@style/KeyButtonStyle" android:layout_weight="1.0" android:text="."/>
             <Button
                 android:id="@+id/btnEnter"
-                style="@style/ActionKeyStyle"
-                android:layout_weight="1.6"
-                android:backgroundTint="#2563EB"
+                style="@style/KeyButtonStyle"
+                android:layout_weight="1.5"
+                android:background="@drawable/key_enter_bg"
+                android:textColor="#FFFFFF"
                 android:text="↵"/>
         </LinearLayout>
+    </LinearLayout>
 
+    <!-- CleverType AI Drawer (Translate / AI Writing Assistance / Fix Grammar / Word Tone) -->
+    <FrameLayout
+        android:id="@+id/aiDrawerPanel"
+        android:layout_width="match_parent"
+        android:layout_height="292dp"
+        android:visibility="gone"
+        android:background="#000000"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Drawer Top Header: <- Title  [Refresh]  [Language v] -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <Button
+                    android:id="@+id/btnDrawerBack"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="#00000000"
+                    android:text="←"
+                    android:textColor="#F4F4F5"
+                    android:textSize="18sp"/>
+
+                <TextView
+                    android:id="@+id/tvDrawerTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Translate"
+                    android:textColor="#F4F4F5"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingStart="4dp"/>
+
+                <Button
+                    android:id="@+id/btnDrawerRefresh"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:background="#00000000"
+                    android:text="↻"
+                    android:textColor="#CBD5E1"
+                    android:textSize="18sp"/>
+
+                <Button
+                    android:id="@+id/btnDrawerLang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:background="@drawable/ai_chip_bg"
+                    android:text="English ▾"
+                    android:textColor="#F4F4F5"
+                    android:textSize="12sp"
+                    android:textAllCaps="false"/>
+            </LinearLayout>
+
+            <!-- Drawer Mode Tabs (ChatGPT, Humanise, Reply, Idioms / Grammar Fix, Rephrase... / Conversational, Funny...) -->
+            <HorizontalScrollView
+                android:id="@+id/drawerTabsScroll"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:scrollbars="none"
+                android:layout_marginTop="4dp">
+
+                <LinearLayout
+                    android:id="@+id/drawerTabsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"/>
+            </HorizontalScrollView>
+
+            <!-- Sub-pills Row (Positive/Negative/Neutral or Target Language selector) -->
+            <HorizontalScrollView
+                android:id="@+id/drawerSubScroll"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:scrollbars="none"
+                android:visibility="gone"
+                android:layout_marginTop="2dp">
+
+                <LinearLayout
+                    android:id="@+id/drawerSubContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"/>
+            </HorizontalScrollView>
+
+            <!-- Subtitle / Helper text -->
+            <TextView
+                android:id="@+id/tvDrawerHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#94A3B8"
+                android:textSize="11.5sp"
+                android:visibility="gone"
+                android:paddingTop="2dp"
+                android:paddingBottom="4dp"/>
+
+            <!-- Scrollable Results Area -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="4dp">
+
+                <LinearLayout
+                    android:id="@+id/drawerResultsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="36dp"/>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Bottom-Right Floating Collapse-to-Keyboard Button (<⌨ matching video) -->
+        <Button
+            android:id="@+id/btnDrawerCollapse"
+            android:layout_width="46dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp"
+            android:padding="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:background="@drawable/key_enter_bg"
+            android:text="&lt;⌨"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"/>
+    </FrameLayout>
+
+    <!-- Emoji Drawer -->
+    <LinearLayout
+        android:id="@+id/emojiPanel"
+        android:layout_width="match_parent"
+        android:layout_height="292dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <Button
+                android:id="@+id/btnEmojiBackTop"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="#00000000"
+                android:text="←"
+                android:textColor="#F4F4F5"
+                android:textSize="18sp"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Emojis"
+                android:textColor="#F4F4F5"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:id="@+id/emojiRowsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnEmojiBack"
+            style="@style/ActionKeyStyle"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:text="Back to Keyboard (ABC)"/>
+    </LinearLayout>
+
+    <!-- Clipboard Drawer -->
+    <LinearLayout
+        android:id="@+id/clipboardPanel"
+        android:layout_width="match_parent"
+        android:layout_height="292dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <Button
+                android:id="@+id/btnClipBackTop"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="#00000000"
+                android:text="←"
+                android:textColor="#F4F4F5"
+                android:textSize="18sp"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clipboard"
+                android:textColor="#F4F4F5"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout
+                android:id="@+id/clipboardItemsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnClipBack"
+            style="@style/ActionKeyStyle"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:text="Back to Keyboard (ABC)"/>
     </LinearLayout>
 
 </LinearLayout>
